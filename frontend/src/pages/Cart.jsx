@@ -103,7 +103,7 @@ export default function Cart() {
 
                   <div className="flex items-center justify-between gap-6 sm:justify-end">
                     {/* Quantity Controls */}
-                    <div className="flex items-center rounded-xl border border-slate-855 bg-slate-950 px-2 py-1">
+                    <div className="flex items-center rounded-xl border border-slate-800 bg-slate-950 px-2 py-1">
                       <button
                         onClick={() => handleQtyChange(item.id, item.qty, -1)}
                         className="px-2 text-slate-400 hover:text-slate-200"

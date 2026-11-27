@@ -91,15 +91,28 @@ def sold_out():
     return jsonify(_serialize_list(q.all())), 200
 
 
+# GET /api/v1/products/categories
+@products_bp.get("/categories")
+def list_categories():
+    from sqlalchemy import func
+    from extensions import db
+    counts = dict(
+        db.session.query(Product.category_id, func.count(Product.id))
+        .filter(Product.deleted_at.is_(None), Product.status != "archived", Product.category_id.isnot(None))
+        .group_by(Product.category_id)
+        .all()
+    )
+    cats = Category.query.order_by(Category.name).all()
+    result = []
+    for c in cats:
+        d = c.to_dict()
+        d["product_count"] = int(counts.get(c.id, 0))
+        result.append(d)
+    return jsonify(result), 200
+
+
 # GET /api/v1/products/<slug>
 @products_bp.get("/<slug>")
 def product_detail(slug):
     product = _active_base().filter_by(slug=slug).first_or_404()
     return jsonify(product.to_dict()), 200
-
-
-# GET /api/v1/categories
-@products_bp.get("/categories")
-def list_categories():
-    cats = Category.query.order_by(Category.name).all()
-    return jsonify([c.to_dict() for c in cats]), 200

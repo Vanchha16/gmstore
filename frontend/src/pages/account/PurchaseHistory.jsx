@@ -95,7 +95,7 @@ export default function PurchaseHistory() {
                   </div>
                   <Link
                     to={`/account/history/${order.id}`}
-                    className="rounded-lg border border-slate-700 hover:border-slate-650 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 bg-slate-900/50 hover:bg-slate-900 transition flex items-center gap-1.5"
+                    className="rounded-lg border border-slate-700 hover:border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 bg-slate-900/50 hover:bg-slate-900 transition flex items-center gap-1.5"
                   >
                     <svg className="h-3.5 w-3.5 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -108,12 +108,12 @@ export default function PurchaseHistory() {
               {/* Items and credentials listing */}
               <div className="space-y-4">
                 {order.items?.map((item) => (
-                  <div key={item.id} className="rounded-xl border border-slate-850 bg-slate-950/40 p-4">
+                  <div key={item.id} className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
                     <div className="flex justify-between items-start mb-2">
                       <div>
                         <h4 className="text-sm font-semibold text-slate-200">{item.title_snapshot}</h4>
                         {item.product && (
-                          <p className="text-[10px] text-slate-550 capitalize mt-0.5">
+                          <p className="text-[10px] text-slate-500 capitalize mt-0.5">
                             {item.product.product_type}
                           </p>
                         )}
@@ -125,7 +125,7 @@ export default function PurchaseHistory() {
 
                     {/* Decrypted payload copy box */}
                     {item.secret_payload ? (
-                      <div className="mt-3 flex items-center justify-between gap-4 rounded-lg border border-violet-500/20 bg-violet-650/5 px-3 py-2">
+                      <div className="mt-3 flex items-center justify-between gap-4 rounded-lg border border-violet-500/20 bg-violet-500/5 px-3 py-2">
                         <span className="font-mono text-xs text-violet-400 select-all overflow-x-auto whitespace-nowrap">
                           {item.secret_payload}
                         </span>

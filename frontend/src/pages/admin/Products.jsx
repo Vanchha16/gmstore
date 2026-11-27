@@ -63,7 +63,7 @@ export default function AdminProducts() {
                 <td className="px-4 py-3 font-mono">{p.available_stock ?? '—'}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-3 text-xs">
-                    <Link to={`/admin/products/${p.id}/stock`} className="text-emerald-450 hover:underline">Stock</Link>
+                    <Link to={`/admin/products/${p.id}/stock`} className="text-emerald-400 hover:underline">Stock</Link>
                     <Link to={`/admin/products/${p.id}/edit`} className="text-slate-400 hover:text-slate-200">Edit</Link>
                     <button onClick={() => handleDelete(p.id)} className="text-red-500 hover:text-red-400">Delete</button>
                   </div>

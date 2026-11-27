@@ -86,7 +86,7 @@ export default function OrderSuccess() {
 
               {/* Secret Decrypted Payload Card */}
               {item.secret_payload ? (
-                <div className="rounded-xl border border-violet-500/20 bg-violet-650/5 p-4 flex items-center justify-between gap-4">
+                <div className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 flex items-center justify-between gap-4">
                   <div className="font-mono text-sm text-violet-400 select-all overflow-x-auto whitespace-pre-wrap max-w-[80%]">
                     {item.secret_payload}
                   </div>
@@ -111,14 +111,14 @@ export default function OrderSuccess() {
           <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 shadow-xl">
             <h2 className="mb-4 text-lg font-semibold text-slate-200">Receipt Invoice</h2>
             
-            <div className="space-y-3 border-b border-slate-850 pb-4 mb-4 text-sm text-slate-400">
+            <div className="space-y-3 border-b border-slate-800 pb-4 mb-4 text-sm text-slate-400">
               <div className="flex justify-between">
                 <span>Order Ref</span>
-                <span className="font-semibold text-slate-350">{order.order_number}</span>
+                <span className="font-semibold text-slate-200">{order.order_number}</span>
               </div>
               <div className="flex justify-between">
                 <span>Payment Mode</span>
-                <span className="font-semibold text-slate-350 uppercase">
+                <span className="font-semibold text-slate-200 uppercase">
                   {order.payments?.[0]?.provider === 'wallet' ? 'Wallet Balance' : 'KHQR (Bakong)'}
                 </span>
               </div>

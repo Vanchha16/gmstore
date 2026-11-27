@@ -91,13 +91,10 @@ function OrderTracker({ status, paidAt, fulfilledAt }) {
       <div className="relative mb-8">
         <div className="h-2 w-full rounded-full bg-slate-800" />
         <div
-          className="absolute top-0 left-0 h-2 rounded-full transition-all duration-700 ease-out"
-          style={{
-            width: `${progress}%`,
-            background: progress === 100
-              ? 'linear-gradient(90deg, #7c3aed, #10b981)'
-              : 'linear-gradient(90deg, #7c3aed, #a78bfa)',
-          }}
+          className={`absolute top-0 left-0 h-2 rounded-full transition-all duration-700 ease-out ${
+            progress === 100 ? 'bg-emerald-500' : 'bg-violet-500'
+          }`}
+          style={{ width: `${progress}%` }}
         />
         {/* Animated pulse on the tip when not done */}
         {progress < 100 && (
