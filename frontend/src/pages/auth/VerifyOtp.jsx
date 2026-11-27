@@ -74,10 +74,7 @@ export default function VerifyOtp() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-slate-950 auth-glow-container animate-fade-in">
-      {/* Background glow effects */}
-      <div className="auth-glow-bubble-1" />
-      <div className="auth-glow-bubble-2" />
+    <div className="flex min-h-screen items-center justify-center px-4 bg-slate-950 animate-fade-in">
 
       {/* Success Confirmed Animation Overlay */}
       {verifySuccess && (

@@ -79,22 +79,22 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
         <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5 shadow-lg premium-card">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Total Revenue</p>
-          <p className="font-mono text-2xl font-bold text-emerald-450">${stats.sales_total.toFixed(2)}</p>
+          <p className="font-mono text-2xl font-bold text-emerald-400">${stats.sales_total.toFixed(2)}</p>
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5 shadow-lg premium-card">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Fulfilled Orders</p>
-          <p className="text-2xl font-bold text-slate-150">{stats.orders_count}</p>
+          <p className="text-2xl font-bold text-slate-100">{stats.orders_count}</p>
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5 shadow-lg premium-card">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Catalog Products</p>
-          <p className="text-2xl font-bold text-slate-155">{stats.products_count}</p>
+          <p className="text-2xl font-bold text-slate-100">{stats.products_count}</p>
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5 shadow-lg premium-card">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Registered Users</p>
-          <p className="text-2xl font-bold text-slate-160">{stats.users_count}</p>
+          <p className="text-2xl font-bold text-slate-100">{stats.users_count}</p>
         </div>
       </div>
 
@@ -212,9 +212,9 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Low Stock Alerts */}
         <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-5 shadow-md">
-          <div className="mb-4 flex items-center justify-between border-b border-slate-850 pb-3">
+          <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
             <h2 className="text-md font-semibold text-slate-200 flex items-center gap-2">
-              <svg className="h-4.5 w-4.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-4 w-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
               <span>Low Stock Alerts</span>
@@ -227,11 +227,11 @@ export default function Dashboard() {
           {stats.low_stock_products.length === 0 ? (
             <p className="py-6 text-center text-xs text-slate-500">All products have sufficient stock levels.</p>
           ) : (
-            <div className="divide-y divide-slate-850 space-y-3.5">
+            <div className="divide-y divide-slate-800 space-y-3.5">
               {stats.low_stock_products.map((prod) => (
                 <div key={prod.id} className="flex items-center justify-between pt-3.5 first:pt-0">
                   <div>
-                    <Link to={`/products/${prod.slug}`} className="text-sm font-semibold text-slate-200 hover:text-emerald-450 transition-colors">
+                    <Link to={`/products/${prod.slug}`} className="text-sm font-semibold text-slate-200 hover:text-emerald-400 transition-colors">
                       {prod.title}
                     </Link>
                     <p className="text-xs text-slate-500 mt-0.5">${prod.price.toFixed(2)}</p>
@@ -261,9 +261,9 @@ export default function Dashboard() {
 
         {/* Top Sellers */}
         <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-5 shadow-md">
-          <div className="mb-4 border-b border-slate-850 pb-3">
+          <div className="mb-4 border-b border-slate-800 pb-3">
             <h2 className="text-md font-semibold text-slate-200 flex items-center gap-2">
-              <svg className="h-4.5 w-4.5 text-emerald-450" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
               </svg>
@@ -274,13 +274,13 @@ export default function Dashboard() {
           {stats.top_products.length === 0 ? (
             <p className="py-6 text-center text-xs text-slate-500">No items have been sold yet.</p>
           ) : (
-            <div className="divide-y divide-slate-850 space-y-3.5">
+            <div className="divide-y divide-slate-800 space-y-3.5">
               {stats.top_products.map((prod, index) => (
                 <div key={prod.id} className="flex items-center justify-between pt-3.5 first:pt-0">
                   <div className="flex items-center gap-3">
                     <span className="font-mono text-xs font-semibold text-slate-500">#0{index + 1}</span>
                     <div>
-                      <Link to={`/products/${prod.slug}`} className="text-sm font-semibold text-slate-200 hover:text-emerald-450 transition-colors">
+                      <Link to={`/products/${prod.slug}`} className="text-sm font-semibold text-slate-200 hover:text-emerald-400 transition-colors">
                         {prod.title}
                       </Link>
                       <p className="text-xs text-slate-500 mt-0.5">${prod.price.toFixed(2)}</p>

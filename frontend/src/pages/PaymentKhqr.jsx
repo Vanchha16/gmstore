@@ -188,7 +188,7 @@ export default function PaymentKhqr() {
             {/* KHQR Card */}
             <div className="relative mx-auto mb-6 w-[280px] rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl text-slate-900 select-none">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                <div className="flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-blue-600 rounded-full px-3 py-1 font-bold text-white text-[10px] uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 bg-red-600 rounded-full px-3 py-1 font-bold text-white text-[10px] uppercase tracking-wider">
                   <span>KHQR</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
                   <span>Bakong</span>

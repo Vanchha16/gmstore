@@ -203,7 +203,7 @@ export default function AdminStock() {
             placeholder={product?.product_type === 'account' ? "username1:password1\nusername2:password2" : "GAME-KEY-XXXX-YYYY-ZZZZ"}
             className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 font-mono text-sm text-slate-100 outline-none focus:border-violet-500 resize-none"
           />
-          {msg && <p className="mt-2 text-sm text-emerald-450 font-medium">{msg}</p>}
+          {msg && <p className="mt-2 text-sm text-emerald-400 font-medium">{msg}</p>}
           {errorMsg && <p className="mt-2 text-sm text-red-400 font-medium">{errorMsg}</p>}
           
           <Button onClick={handleAdd} loading={adding} className="mt-3">Add to inventory</Button>
@@ -242,7 +242,7 @@ export default function AdminStock() {
                     />
                     {editError && <p className="text-xs text-red-400 mt-0.5">{editError}</p>}
                     <div className="flex gap-3 mt-1">
-                      <button onClick={() => handleSaveEdit(item.id)} className="text-xs text-emerald-450 hover:underline font-semibold">Save Changes</button>
+                      <button onClick={() => handleSaveEdit(item.id)} className="text-xs text-emerald-400 hover:underline font-semibold">Save Changes</button>
                       <button onClick={() => { setEditingId(null); setEditError(''); }} className="text-xs text-slate-500 hover:underline font-semibold">Cancel</button>
                     </div>
                   </div>

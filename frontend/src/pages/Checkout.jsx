@@ -106,7 +106,7 @@ export default function Checkout() {
 
       {items.length === 0 ? (
         <div className="py-12 text-center">
-          <h2 className="text-xl font-semibold text-slate-350">No items to checkout</h2>
+          <h2 className="text-xl font-semibold text-slate-300">No items to checkout</h2>
           <p className="text-sm text-slate-500">Go back to your cart and add items first.</p>
         </div>
       ) : (
@@ -120,7 +120,7 @@ export default function Checkout() {
                 {/* KHQR Card */}
                 <label className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-4 text-center transition ${
                   method === 'khqr' 
-                    ? 'border-violet-500 bg-violet-650/10 text-slate-100' 
+                    ? 'border-violet-500 bg-violet-500/10 text-slate-100' 
                     : 'border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700'
                 }`}>
                   <input
@@ -138,7 +138,7 @@ export default function Checkout() {
                 {/* ABA PAY Card */}
                 <label className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-4 text-center transition ${
                   method === 'abapay' 
-                    ? 'border-violet-500 bg-violet-650/10 text-slate-100' 
+                    ? 'border-violet-500 bg-violet-500/10 text-slate-100' 
                     : 'border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700'
                 }`}>
                   <input
@@ -156,7 +156,7 @@ export default function Checkout() {
                 {/* Credit Card */}
                 <label className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-4 text-center transition ${
                   method === 'card' 
-                    ? 'border-violet-500 bg-violet-650/10 text-slate-100' 
+                    ? 'border-violet-500 bg-violet-500/10 text-slate-100' 
                     : 'border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700'
                 }`}>
                   <input
@@ -174,7 +174,7 @@ export default function Checkout() {
                 {/* Wallet */}
                 <label className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-4 text-center transition ${
                   method === 'wallet'
-                    ? 'border-violet-500 bg-violet-650/10 text-slate-100'
+                    ? 'border-violet-500 bg-violet-500/10 text-slate-100'
                     : 'border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700'
                 } ${!canPayFullyWithWallet ? 'opacity-40 cursor-not-allowed' : ''}`}>
                   <input
@@ -212,7 +212,7 @@ export default function Checkout() {
                 {items.map((item) => (
                   <div key={item.id} className="flex justify-between items-center text-sm">
                     <div>
-                      <span className="font-semibold text-slate-350">{item.product.title}</span>
+                      <span className="font-semibold text-slate-200">{item.product.title}</span>
                       <span className="text-slate-500 ml-2">x{item.qty}</span>
                     </div>
                     <span className="font-mono text-slate-200">${(item.unit_price * item.qty).toFixed(2)}</span>

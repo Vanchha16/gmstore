@@ -109,10 +109,7 @@ export default function Login() {
   }, [])
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-slate-950 auth-glow-container animate-fade-in">
-      {/* Background glow effects */}
-      <div className="auth-glow-bubble-1" />
-      <div className="auth-glow-bubble-2" />
+    <div className="flex min-h-screen items-center justify-center px-4 bg-slate-950 animate-fade-in">
       
       {/* Success Confirmed Animation Overlay */}
       {loginSuccess && (
@@ -146,7 +143,7 @@ export default function Login() {
             <div className="flex flex-col gap-2.5">
               <button
                 onClick={() => handleGoogleSandboxLogin('google_tester@gmail.com', 'Google Tester')}
-                className="flex items-center gap-3 w-full p-3 rounded-xl border border-slate-800 bg-slate-850 hover:bg-slate-800 transition text-left cursor-pointer"
+                className="flex items-center gap-3 w-full p-3 rounded-xl border border-slate-800 bg-slate-800/60 hover:bg-slate-800 transition text-left cursor-pointer"
               >
                 <div className="h-8 w-8 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white uppercase select-none">GT</div>
                 <div>
@@ -157,7 +154,7 @@ export default function Login() {
 
               <button
                 onClick={() => handleGoogleSandboxLogin('google_admin@gmail.com', 'Google Admin')}
-                className="flex items-center gap-3 w-full p-3 rounded-xl border border-slate-800 bg-slate-850 hover:bg-slate-800 transition text-left cursor-pointer"
+                className="flex items-center gap-3 w-full p-3 rounded-xl border border-slate-800 bg-slate-800/60 hover:bg-slate-800 transition text-left cursor-pointer"
               >
                 <div className="h-8 w-8 rounded-full bg-emerald-600 flex items-center justify-center text-xs font-bold text-white uppercase select-none">GA</div>
                 <div>
@@ -199,8 +196,11 @@ export default function Login() {
 
       <div className="w-full max-w-md rounded-3xl border border-slate-900 bg-slate-900/35 p-8 shadow-2xl backdrop-blur-md animate-card-entrance">
         <div className="mb-6 text-center">
-          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">Sign In</h1>
-          <p className="mt-2 text-sm text-slate-500">Access your GM Store account and game library</p>
+          <Link to="/" className="mb-4 inline-flex justify-center">
+            <img src="/logo-full.png" alt="GM Store" className="h-11 w-auto object-contain" />
+          </Link>
+          <h1 className="text-2xl font-extrabold text-slate-100 tracking-tight">Sign In</h1>
+          <p className="mt-1.5 text-sm text-slate-500">Access your GM Store account and game library</p>
         </div>
 
         {apiError && (

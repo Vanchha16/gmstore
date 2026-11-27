@@ -57,6 +57,9 @@ export default function ForgotPassword() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
+        <Link to="/" className="mb-5 inline-flex">
+          <img src="/logo-full.png" alt="GM Store" className="h-10 w-auto object-contain" />
+        </Link>
         <h1 className="mb-1 text-2xl font-semibold text-slate-100">Reset password</h1>
 
         {step === 'email' ? (
